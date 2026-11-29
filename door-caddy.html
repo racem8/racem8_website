@@ -365,18 +365,18 @@ html.unlocked .password-gate { display: none !important; }
       </div>
     </div>
     <div class="product-price">
-      <span id="priceValue">$599</span>
+      $599
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
-      A full-height storage solution for the inside wall of your trailer. Three fixed shelves keep smaller items organised and off the floor, while the bottom tier folds down into a flat work surface when you need the extra bench space — and tucks flush away when you don't. Mounting holes along the front edge make it easy to fit lighting or accessories.
+      A full height storage solution for the inside wall of your trailer or workshop. Three fixed shelves keep smaller items organised off the floor, while the bottom tier folds down into a flat work surface when you need the extra bench space &mdash; and tucks flush away when you don't. As a new added extra, 8 spark plug holes are punched into the work surface for added flexibility. Also carries a removable rod to house your shop towels for easy cleaning.
     </p>
     <div class="spec-table">
       <div class="spec-row"><span class="spec-label">Material</span><span class="spec-value">Aluminium</span></div>
       <div class="spec-row"><span class="spec-label">Dimensions (mm)</span><span class="spec-value">900 x 600 x 150</span></div>
       <div class="spec-row"><span class="spec-label">Fold-down table (mm)</span><span class="spec-value">590 x 400 x 25</span></div>
-      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Brushed aluminium</span></div>
-      <div class="spec-row"><span class="spec-label">Mounting</span><span class="spec-value">Trailer wall mount</span></div>
+      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Aluminium</span></div>
+      <div class="spec-row"><span class="spec-label">Mounting</span><span class="spec-value">Trailer or workshop wall mount</span></div>
     </div>
     <button type="button" class="notify-btn" id="addToCartBtn" onclick="handleAddToCart()">Add to Cart</button>
   </div>
@@ -391,8 +391,6 @@ let currentFinish = 'steel';
 const VARIANT_STEEL = '67599218606159';
 const VARIANT_BLACK = '67599218638927';
 const PRODUCT_PRICE = 599;
-const POWDER_COAT_EXTRA = 100;
-function currentPrice() { return currentFinish === 'black' ? PRODUCT_PRICE + POWDER_COAT_EXTRA : PRODUCT_PRICE; }
 const PRODUCT_NAME = "Big Daddy Caddy";
 
 const CART_KEY = 'racem8_cart';
@@ -474,7 +472,7 @@ function showAddedToast() {
 function handleAddToCart() {
   const variantId = currentFinish === 'black' ? VARIANT_BLACK : VARIANT_STEEL;
   const variantLabel = currentFinish === 'black' ? 'Black Powder Coat' : 'Aluminium';
-  addToCartInternal(variantId, PRODUCT_NAME, variantLabel, currentPrice());
+  addToCartInternal(variantId, PRODUCT_NAME, variantLabel, PRODUCT_PRICE);
   showAddedToast();
 }
 function setFinish(finish) {
@@ -492,10 +490,9 @@ function setFinish(finish) {
     img.src = PHOTO_STEEL;
     blackBtn.classList.remove('active');
     steelBtn.classList.add('active');
-    specValue.textContent = 'Brushed aluminium';
+    specValue.textContent = 'Aluminium';
     currentFinish = 'steel';
   }
-  document.getElementById('priceValue').textContent = '$' + currentPrice();
 }
 function checkGatePassword() {
   const input = document.getElementById('gatePasswordInput');

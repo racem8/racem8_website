@@ -360,21 +360,21 @@ html.unlocked .password-gate { display: none !important; }
     <div class="finish-selector">
       <span class="finish-label">Finish</span>
       <div class="finish-options">
-        <button type="button" class="finish-btn active" id="finishSteelBtn" onclick="setFinish('steel')">Brushed Aluminium</button>
+        <button type="button" class="finish-btn active" id="finishSteelBtn" onclick="setFinish('steel')">Aluminium</button>
         <button type="button" class="finish-btn" id="finishBlackBtn" onclick="setFinish('black')">Black Powder Coat</button>
       </div>
     </div>
     <div class="product-price">
-      $299
+      <span id="priceValue">$299</span>
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
-      A dedicated shelf for your engine oils, transmission fluid, and other bottled consumables. The deep base and side walls stop heavier bottles tipping or sliding during transit, so your fluids stay exactly where you left them, trip after trip.
+      A dedicated shelf for your engine oils, transmission fluid, and other bottled consumables. The deep base and side walls stop heavier bottles tipping or sliding during transit, so your fluids stay exactly where you left them, trip after trip. A handy shop towel holder underneath for easy access to clean up those oil spills.
     </p>
     <div class="spec-table">
       <div class="spec-row"><span class="spec-label">Material</span><span class="spec-value">Aluminium</span></div>
       <div class="spec-row"><span class="spec-label">Dimensions (mm)</span><span class="spec-value">600 x 300 x 150</span></div>
-      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Brushed aluminium</span></div>
+      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Aluminium</span></div>
       <div class="spec-row"><span class="spec-label">Mounting</span><span class="spec-value">Trailer wall mount</span></div>
     </div>
     <button type="button" class="notify-btn" id="addToCartBtn" onclick="handleAddToCart()">Add to Cart</button>
@@ -390,6 +390,7 @@ let currentFinish = 'steel';
 const VARIANT_STEEL = '67599347777615';
 const VARIANT_BLACK = '67599347810383';
 const PRODUCT_PRICE = 299;
+const PRICE_BLACK = 325; // powder coat price
 const PRODUCT_NAME = "Oil Caddy";
 
 const CART_KEY = 'racem8_cart';
@@ -470,11 +471,13 @@ function showAddedToast() {
 }
 function handleAddToCart() {
   const variantId = currentFinish === 'black' ? VARIANT_BLACK : VARIANT_STEEL;
-  const variantLabel = currentFinish === 'black' ? 'Black Powder Coat' : 'Brushed Aluminium';
-  addToCartInternal(variantId, PRODUCT_NAME, variantLabel, PRODUCT_PRICE);
+  const variantLabel = currentFinish === 'black' ? 'Black Powder Coat' : 'Aluminium';
+  addToCartInternal(variantId, PRODUCT_NAME, variantLabel, (currentFinish === 'black' ? PRICE_BLACK : PRODUCT_PRICE));
   showAddedToast();
 }
 function setFinish(finish) {
+  document.getElementById('priceValue').textContent = '$' + (finish === 'black' ? PRICE_BLACK : PRODUCT_PRICE);
+  var pn = document.getElementById('photoNote'); if (pn) pn.hidden = finish !== 'black';
   const img = document.getElementById('productPhoto');
   const steelBtn = document.getElementById('finishSteelBtn');
   const blackBtn = document.getElementById('finishBlackBtn');
@@ -489,7 +492,7 @@ function setFinish(finish) {
     img.src = PHOTO_STEEL;
     blackBtn.classList.remove('active');
     steelBtn.classList.add('active');
-    specValue.textContent = 'Brushed aluminium';
+    specValue.textContent = 'Aluminium';
     currentFinish = 'steel';
   }
 }

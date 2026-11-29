@@ -172,13 +172,13 @@ html.unlocked .password-gate { display: none !important; }
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
-      All the storage of our full-size caddy, scaled down to fit the door of a go-kart trailer. Two fixed shelves keep smaller items organised and off the floor, while the bottom tier folds down into a flat work surface when you need it &mdash; and folds flush away when you don't.
+      All the storage of our full size caddy, scaled down to fit the door of your van or a go-kart trailer. Two fixed shelves keep smaller items organised and off the floor, while the bottom tier folds down into a flat work surface when you need it &mdash; and folds flush away when you don't using our billet locking pin.
     </p>
     <div class="spec-table">
       <div class="spec-row"><span class="spec-label">Material</span><span class="spec-value">Aluminium</span></div>
       <div class="spec-row"><span class="spec-label">Dimensions (mm)</span><span class="spec-value">430 x 600 x 150</span></div>
-      <div class="spec-row"><span class="spec-label">Mounting</span><span class="spec-value">Trailer door mount</span></div>
-      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Brushed aluminium</span></div>
+      <div class="spec-row"><span class="spec-label">Mounting</span><span class="spec-value">Van or trailer door mount</span></div>
+      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Aluminium</span></div>
     </div>
     <button type="button" class="notify-btn" id="addToCartBtn" onclick="handleAddToCart()">Add to Cart</button>
   </div>
@@ -196,13 +196,13 @@ const PHOTOS_BLACK = [
 const VARIANT_STEEL = '68173741260879';
 const VARIANT_BLACK = '68173741293647';
 const PRODUCT_PRICE = 399;
-const POWDER_COAT_EXTRA = 100;
+const PRICE_BLACK = 469; // powder coat price
 const PRODUCT_NAME = "Karting Door Caddy";
 let currentFinish = 'steel';
 let photoIndex = 0;
 
 function currentPhotos() { return currentFinish === 'black' ? PHOTOS_BLACK : PHOTOS_STEEL; }
-function currentPrice() { return currentFinish === 'black' ? PRODUCT_PRICE + POWDER_COAT_EXTRA : PRODUCT_PRICE; }
+function currentPrice() { return currentFinish === 'black' ? PRICE_BLACK : PRODUCT_PRICE; }
 function showPhoto(i) {
   const photos = currentPhotos();
   const gallery = document.getElementById('gallery');
@@ -219,7 +219,7 @@ function setFinish(finish) {
   currentFinish = finish === 'black' ? 'black' : 'steel';
   document.getElementById('finishSteelBtn').classList.toggle('active', currentFinish === 'steel');
   document.getElementById('finishBlackBtn').classList.toggle('active', currentFinish === 'black');
-  document.getElementById('finishSpecValue').textContent = currentFinish === 'black' ? 'Black powder coat' : 'Brushed aluminium';
+  document.getElementById('finishSpecValue').textContent = currentFinish === 'black' ? 'Black powder coat' : 'Aluminium';
   document.getElementById('priceValue').textContent = '$' + currentPrice();
   showPhoto(0);
 }

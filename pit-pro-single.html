@@ -506,7 +506,7 @@ html.unlocked .password-gate { display: none !important; }
     <div class="finish-selector">
       <span class="finish-label">Finish</span>
       <div class="finish-options">
-        <button type="button" class="finish-btn active" id="finishSteelBtn" onclick="setFinish('steel')">Stainless Steel</button>
+        <button type="button" class="finish-btn active" id="finishSteelBtn" onclick="setFinish('steel')">Aluminium</button>
         <button type="button" class="finish-btn" id="finishBlackBtn" onclick="setFinish('black')">Black Powder Coat</button>
       </div>
     </div>
@@ -515,7 +515,7 @@ html.unlocked .password-gate { display: none !important; }
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
-      A fold-down aluminium workbench with a raised splash wall to keep tools and parts contained. Mounts straight to your trailer wall — a solid work surface when you need it, folds flush when you don't.
+      A fold-down aluminium work bench and storage solution to keep tools and parts contained. Mounts straight on to your trailer or workshop wall, solid work surface when you need it, folds flush when you don't.
     </p>
     <div class="spec-table">
       <div class="spec-row">
@@ -536,11 +536,11 @@ html.unlocked .password-gate { display: none !important; }
       </div>
       <div class="spec-row">
         <span class="spec-label">Mounting</span>
-        <span class="spec-value">Trailer wall mount</span>
+        <span class="spec-value">Trailer or workshop wall mount</span>
       </div>
       <div class="spec-row">
         <span class="spec-label">Finish</span>
-        <span class="spec-value" id="finishSpecValue">Brushed stainless steel</span>
+        <span class="spec-value" id="finishSpecValue">Aluminium</span>
       </div>
     </div>
     <button type="button" class="notify-btn" id="addToCartBtn" onclick="handleAddToCart()">Add to Cart</button>
@@ -570,7 +570,7 @@ function setFinish(finish) {
     if (img) img.src = PHOTO_STEEL;
     blackBtn.classList.remove('active');
     steelBtn.classList.add('active');
-    specValue.textContent = 'Brushed stainless steel';
+    specValue.textContent = 'Aluminium';
     currentFinish = 'steel';
   }
 }
@@ -682,7 +682,7 @@ const PRODUCT_PRICE = 499;
 
 function handleAddToCart() {
   const variantId = currentFinish === 'black' ? VARIANT_BLACK : VARIANT_STEEL;
-  const variantLabel = currentFinish === 'black' ? 'Black Powder Coat' : 'Stainless Steel';
+  const variantLabel = currentFinish === 'black' ? 'Black Powder Coat' : 'Aluminium';
   addToCartInternal(variantId, 'Little Johnson Caddy', variantLabel, PRODUCT_PRICE);
   showAddedToast();
 }

@@ -172,13 +172,13 @@ html.unlocked .password-gate { display: none !important; }
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
-      Built for go-kart teams. The Karting Tool Caddy hooks over the steering wheel and sits on the seat, keeping your tools, sprays and spare plugs right where you are working on the kart. Drilled holes along the edges hold screwdrivers, T-handles and spark plugs upright, and the carry handle makes it easy to take between the trailer and the dummy grid.
+      Built for go-kart teams. The Karting Tool Caddy hooks over the steering wheel and sits on the seat, keeping your tools, sprays and spare plugs right where you are working on the kart. Punched holes along the edges hold screwdrivers, T-handles and spark plugs upright, and the carry handle makes it easy to take between the trailer and the pits.
     </p>
     <div class="spec-table">
       <div class="spec-row"><span class="spec-label">Material</span><span class="spec-value">Aluminium</span></div>
       <div class="spec-row"><span class="spec-label">Dimensions (mm)</span><span class="spec-value">670 x 375 x 350</span></div>
       <div class="spec-row"><span class="spec-label">Fitment</span><span class="spec-value">Hooks over steering wheel, sits on seat</span></div>
-      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Brushed aluminium</span></div>
+      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Aluminium</span></div>
     </div>
     <button type="button" class="notify-btn" id="addToCartBtn" onclick="handleAddToCart()">Add to Cart</button>
   </div>
@@ -196,13 +196,13 @@ const PHOTOS_BLACK = [
 const VARIANT_STEEL = '68173714194511';
 const VARIANT_BLACK = '68173714227279';
 const PRODUCT_PRICE = 499;
-const POWDER_COAT_EXTRA = 100;
+const PRICE_BLACK = 549; // powder coat price
 const PRODUCT_NAME = "Karting Tool Caddy";
 let currentFinish = 'steel';
 let photoIndex = 0;
 
 function currentPhotos() { return currentFinish === 'black' ? PHOTOS_BLACK : PHOTOS_STEEL; }
-function currentPrice() { return currentFinish === 'black' ? PRODUCT_PRICE + POWDER_COAT_EXTRA : PRODUCT_PRICE; }
+function currentPrice() { return currentFinish === 'black' ? PRICE_BLACK : PRODUCT_PRICE; }
 function showPhoto(i) {
   const photos = currentPhotos();
   const gallery = document.getElementById('gallery');
@@ -219,7 +219,7 @@ function setFinish(finish) {
   currentFinish = finish === 'black' ? 'black' : 'steel';
   document.getElementById('finishSteelBtn').classList.toggle('active', currentFinish === 'steel');
   document.getElementById('finishBlackBtn').classList.toggle('active', currentFinish === 'black');
-  document.getElementById('finishSpecValue').textContent = currentFinish === 'black' ? 'Black powder coat' : 'Brushed aluminium';
+  document.getElementById('finishSpecValue').textContent = currentFinish === 'black' ? 'Black powder coat' : 'Aluminium';
   document.getElementById('priceValue').textContent = '$' + currentPrice();
   showPhoto(0);
 }

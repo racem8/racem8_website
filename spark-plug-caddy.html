@@ -145,16 +145,16 @@ html.unlocked .password-gate { display: none !important; }
     <div class="finish-selector">
       <span class="finish-label">Finish</span>
       <div class="finish-options">
-        <button type="button" class="finish-btn active" id="finishAluBtn" onclick="setFinish('aluminium')">Brushed Aluminium</button>
+        <button type="button" class="finish-btn active" id="finishAluBtn" onclick="setFinish('aluminium')">Aluminium</button>
         <button type="button" class="finish-btn" id="finishBlackBtn" onclick="setFinish('black')">Black Powder Coat</button>
       </div>
     </div>
     <div class="product-price">
-      $69
+      <span id="priceValue">$69</span>
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
-      Keep spark plugs organised, upright, and easy to grab mid-service. Eight individual slots stop plugs rolling or knocking together in a tray or toolbox, with a non-slip base to keep the whole caddy put on a bench or in the trailer.
+      Keep spark plugs organised, upright, and easy to grab mid-service. Eight individual slots stop plugs rolling or knocking together in a tray or toolbox.
     </p>
     <div class="spec-table">
       <div class="spec-row"><span class="spec-label">Capacity</span><span class="spec-value">8 spark plugs</span></div>
@@ -174,6 +174,7 @@ let currentFinish = 'aluminium';
 const VARIANT_ALUMINIUM = '68192773275727';
 const VARIANT_BLACK = '68172512034895';
 const PRODUCT_PRICE = 69;
+const PRICE_BLACK = 89; // powder coat price
 const PRODUCT_NAME = "Holeshot Plug Caddy";
 
 const CART_KEY = 'racem8_cart';
@@ -256,10 +257,12 @@ function handleAddToCart() {
   const black = currentFinish === 'black';
   const id = black ? VARIANT_BLACK : VARIANT_ALUMINIUM;
   if (!id) return;
-  addToCartInternal(id, PRODUCT_NAME, black ? 'Black Powder Coat' : 'Brushed Aluminium', PRODUCT_PRICE);
+  addToCartInternal(id, PRODUCT_NAME, black ? 'Black Powder Coat' : 'Aluminium', (currentFinish === 'black' ? PRICE_BLACK : PRODUCT_PRICE));
   showAddedToast();
 }
 function setFinish(finish) {
+  document.getElementById('priceValue').textContent = '$' + (finish === 'black' ? PRICE_BLACK : PRODUCT_PRICE);
+  var pn = document.getElementById('photoNote'); if (pn) pn.hidden = finish !== 'black';
   const black = finish === 'black';
   currentFinish = finish;
   document.getElementById('productPhoto').src = black ? PHOTO_BLACK : PHOTO_ALUMINIUM;
