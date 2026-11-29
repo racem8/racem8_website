@@ -1048,31 +1048,58 @@ function checkGatePassword() {
 </footer>
 
 <script>
-// Email signups stored locally (in real launch you'd connect to Mailchimp/Klaviyo)
+// Email signups are sent to sales@racem8products.com.au via Web3Forms
+const WEB3FORMS_KEY = 'a1cb4f2f-5f38-4eb1-9ece-529153442b87';
+
+function sendSignup(email, btn, onSuccess) {
+  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
+  const label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_KEY,
+      subject: 'New RaceM8 website signup',
+      from_name: 'RaceM8 Website',
+      email: email,
+      message: 'New email signup from the RaceM8 website: ' + email,
+      botcheck: ''
+    })
+  }).then(r => r.json()).then(d => {
+    if (d && d.success) { saveEmail(email); onSuccess(); }
+    else { throw new Error('send failed'); }
+  }).catch(() => {
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+    alert('Sorry, we could not sign you up just now. Please try again, or email sales@racem8products.com.au.');
+  });
+}
+
 function handleSignup() {
   const email = document.getElementById('email-input').value.trim();
-  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-  saveEmail(email);
-  document.getElementById('signup-form').style.display = 'none';
-  document.getElementById('signup-success').style.display = 'block';
+  const btn = document.querySelector('#signup-form button');
+  sendSignup(email, btn, function () {
+    document.getElementById('signup-form').style.display = 'none';
+    document.getElementById('signup-success').style.display = 'block';
+  });
 }
 
 function handleSignup2() {
   const email = document.getElementById('email-input-2').value.trim();
-  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-  saveEmail(email);
-  document.getElementById('signup-form-2').style.display = 'none';
-  const s = document.getElementById('signup-success-2');
-  s.style.display = 'block';
-  s.textContent = "✓ You're on the list! We'll be in touch when we launch.";
+  const btn = document.querySelector('#signup-form-2 button');
+  sendSignup(email, btn, function () {
+    document.getElementById('signup-form-2').style.display = 'none';
+    const s = document.getElementById('signup-success-2');
+    s.style.display = 'block';
+    s.textContent = "\u2713 You're on the list! We'll be in touch when we launch.";
+  });
 }
 
 function saveEmail(email) {
-  const existing = JSON.parse(localStorage.getItem('racem8_signups') || '[]');
-  if (!existing.includes(email)) {
-    existing.push(email);
-    localStorage.setItem('racem8_signups', JSON.stringify(existing));
-  }
+  try {
+    const existing = JSON.parse(localStorage.getItem('racem8_signups') || '[]');
+    if (!existing.includes(email)) { existing.push(email); localStorage.setItem('racem8_signups', JSON.stringify(existing)); }
+  } catch (e) {}
 }
 
 // Entrance animations
