@@ -376,13 +376,16 @@ html.unlocked .password-gate { display: none !important; }
       <div class="spec-row"><span class="spec-label">Dimensions (mm)</span><span class="spec-value">600 x 150 x 150</span></div>
       <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Aluminium</span></div>
     </div>
-    <button type="button" class="notify-btn" id="addToCartBtn" disabled>Coming Soon</button>
+    <button type="button" class="notify-btn" id="addToCartBtn" onclick="handleAddToCart()">Add to Cart</button>
   </div>
 </div>
 
 <footer>&copy; 2026 RaceM8 Products. All rights reserved.</footer>
 
 <script>
+let currentFinish = 'steel';
+const VARIANT_STEEL = '68387830661199';
+const VARIANT_BLACK = '68387830693967';
 const PRODUCT_PRICE = 140;
 const PRICE_BLACK = 165; // powder coat price
 const PHOTO_ALUMINIUM = document.getElementById('productPhoto').src;
@@ -467,11 +470,18 @@ function showAddedToast() {
 }
 function setFinish(finish) {
   const black = finish === 'black';
+  currentFinish = black ? 'black' : 'steel';
   document.getElementById('priceValue').textContent = '$' + (black ? PRICE_BLACK : PRODUCT_PRICE);
   document.getElementById('finishSpecValue').textContent = black ? 'Black powder coat' : 'Aluminium';
   document.getElementById('productPhoto').src = black ? PHOTO_BLACK : PHOTO_ALUMINIUM;
   document.getElementById('finishAluBtn').classList.toggle('active', !black);
   document.getElementById('finishBlackBtn').classList.toggle('active', black);
+}
+function handleAddToCart() {
+  const variantId = currentFinish === 'black' ? VARIANT_BLACK : VARIANT_STEEL;
+  const variantLabel = currentFinish === 'black' ? 'Black Powder Coat' : 'Aluminium';
+  addToCartInternal(variantId, PRODUCT_NAME, variantLabel, (currentFinish === 'black' ? PRICE_BLACK : PRODUCT_PRICE));
+  showAddedToast();
 }
 function checkGatePassword() {
   const input = document.getElementById('gatePasswordInput');
