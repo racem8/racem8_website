@@ -857,13 +857,12 @@ function checkGatePassword() {
 
     <div id="signup-form">
       <div class="signup-wrap">
-        <input type="email" id="email-input" placeholder="Enter your email to be first to know">
-        <button onclick="handleSignup()">Notify Me</button>
+        <input type="email" id="email-input" placeholder="Sign up to get early access to new products and special offers">
+        <button onclick="handleSignup()">Sign Up</button>
       </div>
-      <div class="signup-hint">🔒 No spam. Just a heads up when we launch.</div>
     </div>
     <div class="signup-success" id="signup-success">
-      ✓ You're on the list! We'll be in touch when we launch.
+      ✓ You're on the list!
     </div>
 
     <div class="social-strip">
@@ -1100,7 +1099,7 @@ function handleSignup2() {
     document.getElementById('signup-form-2').style.display = 'none';
     const s = document.getElementById('signup-success-2');
     s.style.display = 'block';
-    s.textContent = "\u2713 You're on the list! We'll be in touch when we launch.";
+    s.textContent = "\u2713 You're on the list!";
   });
 }
 
