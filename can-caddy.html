@@ -356,16 +356,26 @@ html.unlocked .password-gate { display: none !important; }
   <div class="product-info">
     <span class="badge">Coming Soon</span>
     <h1 class="product-title">Can Caddy</h1>
+    <div class="material-tag">&#11049; Aluminium</div>
+    <div class="finish-selector">
+      <span class="finish-label">Finish</span>
+      <div class="finish-options">
+        <button type="button" class="finish-btn active" id="finishAluBtn" onclick="setFinish('aluminium')">Aluminium</button>
+        <button type="button" class="finish-btn" id="finishBlackBtn" onclick="setFinish('black')">Black Powder Coat</button>
+      </div>
+    </div>
     <div class="product-price">
-      $140
+      <span id="priceValue">$140</span>
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
       Holds nine cans upright and within reach. Can be hung inside or outside the trailer on race days, using our keyhole mounting system.
     </p>
     <div class="spec-table">
+      <div class="spec-row"><span class="spec-label">Material</span><span class="spec-value">Aluminium</span></div>
       <div class="spec-row"><span class="spec-label">Capacity</span><span class="spec-value">9 cans</span></div>
       <div class="spec-row"><span class="spec-label">Dimensions (mm)</span><span class="spec-value">600 x 150 x 150</span></div>
+      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Aluminium</span></div>
     </div>
     <button type="button" class="notify-btn" id="addToCartBtn" disabled>Coming Soon</button>
   </div>
@@ -375,6 +385,7 @@ html.unlocked .password-gate { display: none !important; }
 
 <script>
 const PRODUCT_PRICE = 140;
+const PRICE_BLACK = 165; // powder coat price
 const PRODUCT_NAME = "Can Caddy";
 
 const CART_KEY = 'racem8_cart';
@@ -452,6 +463,13 @@ function showAddedToast() {
   const toast = document.getElementById('addedToast');
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 1800);
+}
+function setFinish(finish) {
+  const black = finish === 'black';
+  document.getElementById('priceValue').textContent = '$' + (black ? PRICE_BLACK : PRODUCT_PRICE);
+  document.getElementById('finishSpecValue').textContent = black ? 'Black powder coat' : 'Aluminium';
+  document.getElementById('finishAluBtn').classList.toggle('active', !black);
+  document.getElementById('finishBlackBtn').classList.toggle('active', black);
 }
 function checkGatePassword() {
   const input = document.getElementById('gatePasswordInput');

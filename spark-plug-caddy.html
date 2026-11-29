@@ -160,6 +160,7 @@ html.unlocked .password-gate { display: none !important; }
       <div class="spec-row"><span class="spec-label">Capacity</span><span class="spec-value">8 spark plugs</span></div>
       <div class="spec-row"><span class="spec-label">Dimensions (mm)</span><span class="spec-value">150 x 85 x 60</span></div>
       <div class="spec-row"><span class="spec-label">Material</span><span class="spec-value">Aluminium</span></div>
+      <div class="spec-row"><span class="spec-label">Finish</span><span class="spec-value" id="finishSpecValue">Aluminium</span></div>
     </div>
     <button type="button" class="notify-btn" id="addToCartBtn" onclick="handleAddToCart()">Add to Cart</button>
   </div>
@@ -265,6 +266,7 @@ function setFinish(finish) {
   var pn = document.getElementById('photoNote'); if (pn) pn.hidden = finish !== 'black';
   const black = finish === 'black';
   currentFinish = finish;
+  document.getElementById('finishSpecValue').textContent = black ? 'Black powder coat' : 'Aluminium';
   document.getElementById('productPhoto').src = black ? PHOTO_BLACK : PHOTO_ALUMINIUM;
   document.getElementById('finishAluBtn').classList.toggle('active', !black);
   document.getElementById('finishBlackBtn').classList.toggle('active', black);

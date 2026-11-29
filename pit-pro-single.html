@@ -511,7 +511,7 @@ html.unlocked .password-gate { display: none !important; }
       </div>
     </div>
     <div class="product-price">
-      $499
+      <span id="priceValue">$499</span>
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
@@ -555,6 +555,7 @@ const PHOTO_STEEL = ""; // no photo yet
 const PHOTO_BLACK = ""; // no photo yet
 
 function setFinish(finish) {
+  document.getElementById('priceValue').textContent = '$' + (finish === 'black' ? PRICE_BLACK : PRODUCT_PRICE);
   const img = document.getElementById('productPhoto');
   const steelBtn = document.getElementById('finishSteelBtn');
   const blackBtn = document.getElementById('finishBlackBtn');
@@ -679,11 +680,12 @@ function showAddedToast() {
 }
 
 const PRODUCT_PRICE = 499;
+const PRICE_BLACK = 549; // powder coat price
 
 function handleAddToCart() {
   const variantId = currentFinish === 'black' ? VARIANT_BLACK : VARIANT_STEEL;
   const variantLabel = currentFinish === 'black' ? 'Black Powder Coat' : 'Aluminium';
-  addToCartInternal(variantId, 'Little Johnson Caddy', variantLabel, PRODUCT_PRICE);
+  addToCartInternal(variantId, 'Little Johnson Caddy', variantLabel, (currentFinish === 'black' ? PRICE_BLACK : PRODUCT_PRICE));
   showAddedToast();
 }
 

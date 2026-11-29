@@ -365,7 +365,7 @@ html.unlocked .password-gate { display: none !important; }
       </div>
     </div>
     <div class="product-price">
-      $599
+      <span id="priceValue">$599</span>
       <span class="note">Pricing subject to change before launch</span>
     </div>
     <p class="product-description">
@@ -391,6 +391,7 @@ let currentFinish = 'steel';
 const VARIANT_STEEL = '67599218606159';
 const VARIANT_BLACK = '67599218638927';
 const PRODUCT_PRICE = 599;
+const PRICE_BLACK = 669; // powder coat price
 const PRODUCT_NAME = "Big Daddy Caddy";
 
 const CART_KEY = 'racem8_cart';
@@ -472,10 +473,11 @@ function showAddedToast() {
 function handleAddToCart() {
   const variantId = currentFinish === 'black' ? VARIANT_BLACK : VARIANT_STEEL;
   const variantLabel = currentFinish === 'black' ? 'Black Powder Coat' : 'Aluminium';
-  addToCartInternal(variantId, PRODUCT_NAME, variantLabel, PRODUCT_PRICE);
+  addToCartInternal(variantId, PRODUCT_NAME, variantLabel, (currentFinish === 'black' ? PRICE_BLACK : PRODUCT_PRICE));
   showAddedToast();
 }
 function setFinish(finish) {
+  document.getElementById('priceValue').textContent = '$' + (finish === 'black' ? PRICE_BLACK : PRODUCT_PRICE);
   const img = document.getElementById('productPhoto');
   const steelBtn = document.getElementById('finishSteelBtn');
   const blackBtn = document.getElementById('finishBlackBtn');
